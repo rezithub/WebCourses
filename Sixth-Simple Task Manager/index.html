@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Task Management</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <h1>Mini Trello</h1>
+        <main class="task-handler">
+            <div class="task-manager">
+                <div class="task-container">
+                    <div class="task-top">
+                        <input
+                            type="text"
+                            class="task-title"
+                            value="To Do 📌"
+                        />
+                        <button class="delete-container" title="delete the container">×</button>
+                    </div>
+
+                    <div class="tasks">
+                        <div class="task" draggable="true">
+                            <input
+                                type="text"
+                                class="task-desc"
+                                name="tascDesc"
+                                value="AI & MachineLearning"
+                            />
+                            <button class="delete-task" title="delete the task">×</button>
+                        </div>
+                    </div>
+                    <button class="add-task">+ Add Task</button>
+                </div>
+                <div class="task-container">
+                    <div class="task-top">
+                        <input
+                            type="text"
+                            class="task-title"
+                            value="Doing ⏳"
+                        />
+                        <button class="delete-container" title="delete the container">×</button>
+                    </div>
+                    <div class="tasks">
+                        <div class="task" draggable="true">
+                            <input
+                                type="text"
+                                class="task-desc"
+                                name="tascDesc"
+                                value="Web Development"
+                            />
+                            <button class="delete-task" title="delete the task">×</button>
+                        </div>
+                    </div>
+                    <button class="add-task">+ Add Task</button>
+                </div>
+                <div class="task-container">
+                    <div class="task-top">
+                        <input type="text" class="task-title" value="Done ✅" />
+                        <button class="delete-container" title="delete the container">×</button>
+                    </div>
+                    <div class="tasks">
+                        <div class="task" draggable="true">
+                            <input
+                                type="text"
+                                class="task-desc"
+                                name="tascDesc"
+                                value="C/C++"
+                            />
+                            <button class="delete-task" title="delete the task">×</button>
+                        </div>
+                    </div>
+                    <button class="add-task">+ Add Task</button>
+                </div>
+            </div>
+            <div class="add-container">
+                <button class="add-container-btn">+ Add New Container</button>
+            </div>
+        </main>
+
+        <script src="script.js"></script>
+    </body>
+</html>
