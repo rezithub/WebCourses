@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add New Job</title>
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+</head>
+<body class="container mt-5">
+    <h1>Add a New Job Application</h1>
+    <form action="/jobs" method="POST" class="mt-4" style="max-width: 500px;">
+        <div class="mb-3">
+            <label class="form-label">Company Name</label>
+            <input type="text" name="company" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Role / Position</label>
+            <input type="text" name="role" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Status</label>
+            <select name="status" class="form-select">
+                <option value="Applied">Applied</option>
+                <option value="Interviewing">Interviewing</option>
+                <option value="Rejected">Rejected</option>
+                <option value="Offer">Offer Received</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Notes</label>
+            <textarea name="notes" class="form-control" rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn btn-success">Save Application</button>
+        <a href="/jobs" class="btn btn-secondary">Cancel</a>
+    </form>
+</body>
+</html>

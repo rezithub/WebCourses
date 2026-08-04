@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>DevBoard - Job Tracker</title>
+        <link rel="stylesheet" href="/css/bootstrap.min.css"/>
+    </head>
+    <body class="container mt-5">
+        <h1 class="mb-4">My Job Applications</h1>
+        <a href="/jobs/new" class="btn btn-primary mb-3">Add New Job</a>
+        <div class="row">
+            <%for(let job of jobs){%>
+            <div class="col-md-4 mb-3">
+                <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title"><%=job.company%></h5>
+                            <h6 class="card-subtitle mb-2 text-muted"><%=job.role%></h6>
+                            <span class="badge bg-secondary mb-3"><%=job.status%></span>
+                            <br>
+                            <a href="/jobs/<%=job.id%>" class="btn btn-sm btn-outline-info">View Details</a>
+                        </div>
+                </div>
+            </div>
+            <%}%>
+        </div>
+    </body>
+</html>
