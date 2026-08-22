@@ -1,0 +1,49 @@
+<%-include("../partials/header.ejs")%>
+<div class="row">
+    <h1 class="text-center">Login</h1>
+    <div class="col-6 offset-3">
+        <form
+            action="/login"
+            method="post"
+            class="needs-validation"
+            novalidate
+        >
+            <div class="mb-3">
+                <label class="form-label" for="username">Enter The Username : </label>
+                <input
+                    class="form-control"
+                    type="text"
+                    name="username"
+                    id="username"
+                    required
+                    placeholder="Enter Username"
+                />
+                <div class="invalid-feedback">Fill The Username !</div>
+                <div class="valid-feedback">Looks Good!</div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="passowrd"
+                    >Enter The Password :
+                </label>
+                <input
+                    class="form-control"
+                    type="password"
+                    name="password"
+                    id="password"
+                    required
+                    placeholder="Enter Password"
+                />
+                <div class="invalid-feedback">Fill The Password !</div>
+                <div class="valid-feedback">Looks Good!</div>
+            </div>
+            <div class="mb-3">
+                <button class="btn btn-success">Login</button>
+                <a class="btn btn-primary" href="/register"
+                    >Im Not Registred</a
+                >
+            </div>
+        </form>
+    </div>
+</div>
+<script src="/js/validate.js"></script>
+<%-include("../partials/footer.ejs")%>

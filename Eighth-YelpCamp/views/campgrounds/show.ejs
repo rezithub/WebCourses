@@ -1,0 +1,163 @@
+<%-include("../partials/header.ejs")%>
+<link rel="stylesheet" href="/css/showCampground.css">
+<div class="row">
+    <div class="col-6">
+        <div class="card mb-3">
+            <div id="campgroundCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active" data-bs-interval="5000">
+                    <a href="<%=campground.images[0].url%>" target="_blank" rel="noopener noreferrer">
+                        <img src="<%=campground.images[0].url.replace("/uploads","/uploads/h_350")%>" class="d-block w-100 camp-image" alt="campgroundImage">
+                    </a>
+                    
+                        <%if(currentUser && currentUser.id===campground.author.id && campground.images.length>1){%>
+                            <form title="Delete Image" action="/campgrounds/<%=campground.id%>/images/<%=campground.images[0].id%>?_method=DELETE" method="POST" class="trash-icon">
+                                <button class="btn btn-danger trash-btn">
+                                    <i class="fa-solid fa-trash trash"></i>
+                                </button>
+                            </form>
+                        <%}%>
+                </div>
+                <%for(let i=1;i<campground.images.length;i++){%>
+                    <div class="carousel-item" data-bs-interval="5000">
+                        <a href="<%=campground.images[i].url.replace("/uploads","/uploads/h_350")%>" target="_blank" rel="noopener noreferrer">
+                            <img src="<%=campground.images[i].url%>" class="d-block w-100 camp-image" alt="campgroundImage">
+                        </a>
+                        
+                        <%if(currentUser && currentUser.id===campground.author.id && campground.images.length>1){%>
+                            <form title="Delete Image" action="/campgrounds/<%=campground.id%>/images/<%=campground.images[i].id%>?_method=DELETE" method="POST" class="trash-icon">
+                                <button class="btn btn-danger trash-btn">
+                                    <i class="fa-solid fa-trash trash"></i>
+                                </button>
+                            </form>
+                        <%}%>
+                        
+                    </div>
+                <%}%>
+                </div>
+                <%if(campground.images.length>1){%>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#campgroundCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#campgroundCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                <%}%>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title"><%=campground.title%></h5>
+                <p class="card-text"><%=campground.description%></p>
+            </div>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item text-muted">
+                    <%=campground.location%>
+                </li>
+                <li class="list-group-item">
+                    Submitted By <%=campground.author.username%>
+                </li>
+                <li class="list-group-item">$<%=campground.price%>/night</li>
+            </ul>
+            <div class="card-body">
+            <%if(currentUser && currentUser.id===campground.author.id){%>
+                <a
+                    class="card-link btn btn-warning"
+                    href="/campgrounds/<%=campground.id%>/edit"
+                    >Edit Campground</a
+                >
+                <form
+                    class="d-inline"
+                    action="/campgrounds/<%=campground.id%>?_method=DELETE"
+                    method="POST"
+                >
+                    <button class="card-link btn btn-danger">
+                        Delete Campground
+                    </button>
+                </form>
+            <%}%>
+                <a class="card-link btn btn-info" href="/campgrounds"
+                    >All Campgrounds</a
+                >
+            </div>
+            <div class="card-footer text-muted p-auto">2 days ago</div>
+        </div>
+    </div>
+    <div class="col-6">
+        <%if(currentUser){%>
+            <div class="card p-3 mb-3">
+                <form class="mb-3 needs-validation" action="/campgrounds/<%=campground.id%>/reviews" method="POST" novalidate>
+                    <div class="mb-3">
+                            <fieldset class="starability-coinFlip">
+                                <input type="radio" id="coinFlip-rate1" name="review[rating]" value="1" checked>
+                                <label for="coinFlip-rate1" title="Terrible">1 star</label>
+
+                                <input type="radio" id="coinFlip-rate2" name="review[rating]" value="2">
+                                <label for="coinFlip-rate2" title="Not good">2 stars</label>
+
+                                <input type="radio" id="coinFlip-rate3" name="review[rating]" value="3">
+                                <label for="coinFlip-rate3" title="Average">3 stars</label>
+
+                                <input type="radio" id="coinFlip-rate4" name="review[rating]" value="4">
+                                <label for="coinFlip-rate4" title="Very good">4 stars</label>
+
+                                <input type="radio" id="coinFlip-rate5" name="review[rating]" value="5">
+                                <label for="coinFlip-rate5" title="Amazing">5 stars</label>
+
+                                <span class="starability-focus-ring"></span>
+                            </fieldset>
+                    </div>
+                    <div class="mb-3">
+
+                        <textarea
+                            class="form-control"
+                            name="review[body]"
+                            id="body"
+                            cols="30"
+                            rows="3"
+                            required
+                            placeholder="Leave a Review . . ."
+                        ></textarea>
+                        <div class="invalid-feedback">Fill The Review !</div>
+                        <div class="valid-feedback">Looks Good!</div>
+                    </div> 
+                    <button class="btn btn-success">Submit</button>
+                </form>
+            </div>
+            <%}else{%>
+                <h2 class="mb-3">Login/Register To Leave a Review !</h2>
+            <%}%>
+            
+            <div class="card p-3">
+                <h2 class="my-3">Reviews :</h2>
+                <%if(campground.reviews.length===0){%>
+                    <h3 class="p-3 bg-danger-subtle">There Are No Reviews Yet</h3>
+                <%}else{%>
+                <%for(let review of campground.reviews){%>
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <%if(review.author.id === campground.author.id){%>
+                                <h4 class="card-title"><%=campground.author.username%> (Owner)</h4>
+                            <%}else{%>
+                                <h4 class="card-title"><%=campground.author.username%></h4>\
+                            <%}%>
+                            <p class="starability-result" data-rating="<%=review.rating%>">
+                                    Rated: <%review.rating%> stars
+                            </p>
+                            <h5 class="card-text"><%=review.body%> </h5>
+                            <%if(currentUser && currentUser.equals(campground.author.id)){%>
+                            <form action="/campgrounds/<%=campground.id%>/reviews/<%=review.id%>?_method=DELETE" method="POST">
+                                <button class="btn btn-sm btn-danger">Delete</button>
+                            </form>
+                            <%}%>
+                        </div>
+                    </div>
+                <%}%>
+                <%}%>  
+            </div>
+    </div>
+</div>
+
+<script src="/js/validate.js"></script>
+
+<%-include("../partials/footer.ejs")%>

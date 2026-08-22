@@ -1,0 +1,64 @@
+<%-include("../partials/header.ejs")%>
+<div class="row">
+    <h1 class="text-center">Register</h1>
+    <div class="col-6 offset-3">
+        <form
+            action="/register"
+            method="post"
+            class="needs-validation"
+            novalidate
+        >
+            <div class="mb-3">
+                <label class="form-label" for="username">Enter The Username : </label>
+                <input
+                    class="form-control"
+                    type="text"
+                    name="username"
+                    id="username"
+                    required
+                    placeholder="Enter Username"
+                />
+                <div class="invalid-feedback">Fill The Username !</div>
+                <div class="valid-feedback">Looks Good!</div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="passowrd"
+                    >Enter The Password :
+                </label>
+                <input
+                    class="form-control"
+                    type="password"
+                    name="password"
+                    id="password"
+                    required
+                    placeholder="Enter Password"
+                />
+                <div class="invalid-feedback">Fill The Password !</div>
+                <div class="valid-feedback">Looks Good!</div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="email"
+                    >Enter The Email :
+                </label>
+                <input
+                    class="form-control"
+                    type="email"
+                    name="email"
+                    id="email"
+                    required
+                    placeholder="Enter Email"
+                />
+                <div class="invalid-feedback">Fill The Location !</div>
+                <div class="valid-feedback">Looks Good!</div>
+            </div>
+            <div class="mb-3">
+                <button class="btn btn-success">Register</button>
+                <a class="btn btn-primary" href="/login"
+                    >Im Already Registred</a
+                >
+            </div>
+        </form>
+    </div>
+</div>
+<script src="/js/validate.js"></script>
+<%-include("../partials/footer.ejs")%>

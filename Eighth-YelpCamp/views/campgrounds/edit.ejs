@@ -1,0 +1,109 @@
+<%-include("../partials/header.ejs")%>
+<div class="row">
+    <h1 class="text-center">Edit Campground</h1>
+    <div class="col-6 offset-3">
+        <form
+            action="/campgrounds/<%=campground.id%>?_method=PUT"
+            method="POST"
+            enctype="multipart/form-data"
+            class="needs-validation"
+            novalidate
+        >
+            <div class="mb-3">
+                <label class="form-label" for="title"
+                    >Enter The New Title :
+                </label>
+                <!-- with the name X[Y] it will send our data as a object with the key of x -->
+                <input
+                    class="form-control"
+                    type="text"
+                    name="campground[title]"
+                    id="title"
+                    required
+                    maxlength="25"
+                    placeholder="Enter New Title"
+                    value="<%=campground.title%>"
+                />
+                <div class="invalid-feedback">Fill The Title !</div>
+                <div class="valid-feedback">Looks Good!</div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="location"
+                    >Enter The New Location :
+                </label>
+                <input
+                    class="form-control"
+                    type="text"
+                    name="campground[location]"
+                    id="location"
+                    placeholder="Enter New Location"
+                    required
+                    value="<%=campground.location%>"
+                />
+                <div class="invalid-feedback">Fill The Location !</div>
+                <div class="valid-feedback">Looks Good!</div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="price"
+                    >Enter The New Price :
+                </label>
+                <div class="input-group">
+                    <span class="input-group-text">$</span>
+                    <input
+                        class="form-control"
+                        type="number"
+                        step="0.01"
+                        name="campground[price]"
+                        id="price"
+                        placeholder="Enter New Price"
+                        required
+                        value="<%=campground.price%>"
+                    />
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="description"
+                    >Enter The New Description :
+                </label>
+                <textarea
+                    class="form-control"
+                    type="number"
+                    name="campground[description]"
+                    id="desription"
+                    required
+                    placeholder="Enter New Description"
+                ><%=campground.description%></textarea>
+                <div class="invalid-feedback">Fill The Description !</div>
+                <div class="valid-feedback">Looks Good!</div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="image"
+                    >Upload More Images :
+                </label>
+                <input
+                    class="form-control"
+                    type="file"
+                    accept="image/*"
+                    name="image"
+                    id="image"
+                    multiple
+                />
+                <div class="valid-feedback">Looks Good!</div>
+            </div>
+
+            <div class="mb-3">
+                <button class="btn btn-success">Update Campground</button>
+                <a
+                    class="btn btn-warning"
+                    href="/campgrounds/<%=campground.id%>"
+                    >Back To Campground</a
+                >
+                <a class="btn btn-primary" href="/campgrounds"
+                    >All Campgrounds</a
+                >
+            </div>
+        </form>
+    </div>
+</div>
+<script src="/js/validate.js"></script>
+<%-include("../partials/footer.ejs")%>

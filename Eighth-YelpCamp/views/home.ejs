@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YelpCamp</title>
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/home.css">
+    <link rel="icon" type="image/x-icon" href="/imgs/favicon.png">
+</head>
+<body class="d-flex text-center text-white bg-dark">
+    <div class="cover-container d-flex w-100 h-100 p-3 mx-auto flex-column">
+        <header class="mb-auto">
+            <h3 class="float-md-start mb-0">YelpCamp</h3>
+            <nav class="nav justify-content-center float-md-end">
+                <a class="nav-link active" href="#">Home</a>
+                <a href="/campgrounds" class="nav-link">Campgrounds</a>
+                <%if(!user){%>
+                    <a href="/register" class="nav-link">Register</a>
+                    <a href="/login" class="nav-link">Login</a>
+                <%}else{%>
+                    <a href="/logout" class="nav-link">Logout</a>
+                <%}%>
+            </nav>
+        </header>
+        <main class="px-3">
+            <h1>YelpCamp</h1>
+            <p class="lead">Welcome To YelpCamp <br> Lorem ipsum dolor sit amet, consectetur adipisicing elit. Architecto, doloribus voluptatum magnam id quod fugiat numquam nesciunt dolores cumque dicta at nihil maiores quam praesentium, adipisci velit doloremque distinctio vitae.</p>
+            <a href="/campgrounds" class="btn btn-lg btn-secondary fw-bold bg-white">View Campgrounds</a>
+        </main>
+        <footer class="mt-auto text-white-50">
+            <p>&copy; YelpCamp 2026-RezaMohammadi</p>
+
+        </footer>
+    </div>
+
+    <script src="/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
